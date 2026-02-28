@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Event Portal</title>
+</head>
+<body>
+  <h1>Welcome to Campus Event Portal</h1>
+
+  <h2>Available Events</h2>
+  <ul id="eventList"></ul>
+
+  <script>
+    fetch("/api/events")
+      .then(res => res.json())
+      .then(data => {
+        const list = document.getElementById("eventList");
+        data.forEach(event => {
+          const li = document.createElement("li");
+          li.innerText = event.title + " - " + event.date;
+          list.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>

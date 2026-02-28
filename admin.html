@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+</head>
+<body>
+    
+    <button onclick="logout()">Logout</button>
+<br><br>
+  <h2>Admin Dashboard</h2>
+
+  <h3>Create Event</h3>
+<h3>All Registrations</h3>
+<ul id="registrationList"></ul>
+ <input id="title" placeholder="Title"><br><br>
+<input id="description" placeholder="Description"><br><br>
+<input id="date" type="date"><br><br>
+<input id="venue" placeholder="Venue"><br><br>
+<input id="category" placeholder="Category"><br><br>
+  <button onclick="createNewEvent()">Create Event</button>
+
+  <script>
+
+  // Protect Admin Page
+  if (!localStorage.getItem("token") || localStorage.getItem("role") !== "admin") {
+    window.location.href = "login.html";
+  }
+
+  // Logout Function
+  function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+
+  // Create Event
+  function createNewEvent() {
+
+    const title = document.getElementById("title").value;
+    const description = document.getElementById("description").value;
+    const date = document.getElementById("date").value;
+    const venue = document.getElementById("venue").value;
+    const category = document.getElementById("category").value;
+
+    if (!title || !description || !date || !venue || !category) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    fetch("/api/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title,
+        description,
+        date,
+        venue,
+        category
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert(data.message);
+      location.reload();
+    })
+    .catch(err => {
+      console.log(err);
+      alert("Error creating event");
+    });
+  }
+
+</script>
+</body>
+</html>
